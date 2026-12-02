@@ -1,8 +1,8 @@
 """Terminal infographics for the ONT firmware article.
 
 Every output line is real command output, collected on 19-22 November 2026
-from the Hack GPON wiki, the kernel's vulns.git repository and firmware
-dumps of the devices. Text is in Italian, like the article.
+from the Hack GPON wiki and firmware dumps of the devices; the kernel CVE
+counts come from the vulns.git repository on 2 December 2026. Text is in Italian, like the article.
 """
 
 POST = "2026-12-10-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon"
@@ -33,16 +33,16 @@ INFOGRAPHICS = [
         subtitle="CVE del kernel ancora aperte sull'ultima versione di ogni ramo, secondo i dati ufficiali del kernel.",
         blocks=[
             # Produced with scripts/kernel-cves/cve_open.py on vulns.git.
-            ("Repository vulns.git del kernel · dati al 19 novembre 2026",
+            ("Repository vulns.git del kernel · dati al 2 dicembre 2026",
              '$ python3 cve_open.py published/ 2.6.30.9 3.10.108 3.18.140 \\\n'
-             '      4.4.302 4.14.333 5.10.274 6.18.64\n'
-             '2.6.30.9     [[1430]]   {{← Luna SDK 1.9 · ramo chiuso dal 2009}}\n'
-             '3.10.108     [[2897]]   {{← FALC ON · fine supporto 2017}}\n'
-             '3.18.140     [[3544]]   {{← Luna SDK 3.3 · fine supporto 2019}}\n'
-             '4.4.302      [[4041]]   {{← Saturn SDK (XGS-PON) · fine 2022}}\n'
-             '4.14.333     [[4587]]   {{← XGS-PON · fine supporto 2024}}\n'
-             '5.10.274     2187   {{← XGS-PON · supportato fino a dic. 2026}}\n'
-             '6.18.64       112   {{← Peter Pon · ramo mantenuto}}'),
+             '      4.4.302 4.14.336 5.10.276 6.18.66\n'
+             '2.6.30.9     [[1556]]   {{← Luna SDK 1.9 · ramo chiuso dal 2009}}\n'
+             '3.10.108     [[3110]]   {{← FALC ON · fine supporto 2017}}\n'
+             '3.18.140     [[3803]]   {{← Luna SDK 3.3 · fine supporto 2019}}\n'
+             '4.4.302      [[4342]]   {{← Saturn SDK (XGS-PON) · fine 2022}}\n'
+             '4.14.336     [[4979]]   {{← XGS-PON · fine supporto 2024}}\n'
+             '5.10.276     [[2195]]   {{← XGS-PON · fine supporto 1/12/2026}}\n'
+             '6.18.66       126   {{← Peter Pon e odi-oss · ramo mantenuto}}'),
         ],
         sources=["Dati: git.kernel.org, linux/security/vulns.git",
                  "Conteggio sull'intero codice del kernel.",

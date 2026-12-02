@@ -16,7 +16,7 @@ excerpt: >-
 >
 > 🧬 Nei firmware documentati su Hack GPON: **Linux 2.6** (Realtek), **3.10** (Lantiq), **4.4–5.10** (XGS-PON).
 >
-> 🐛 Secondo i dati del kernel stesso, un 3.10 ha **quasi 2.900 CVE mai corrette**, e aggiornarlo all'ultima 3.10 non ne toglie nessuna.
+> 🐛 Secondo i dati del kernel stesso, un 3.10 ha **oltre 3.100 CVE mai corrette**, e aggiornarlo all'ultima 3.10 non ne toglie nessuna.
 >
 > 🧱 Il collo di bottiglia sono gli **SDK proprietari**: driver legati a un kernel e mai portati avanti.
 >
@@ -148,23 +148,23 @@ Tradotto:
 - la serie **2.6** si è chiusa nel 2011, con la 2.6.39. Dopo è arrivata la 3.0;
 - la **3.10** è stata un kernel LTS, e il suo supporto upstream è finito nel **novembre 2017**;
 - la **4.4** ha chiuso nel **2022**, la **4.14** a **gennaio 2024**;
-- la **5.10**, la più recente che ho trovato, arriva a fine supporto upstream a **dicembre 2026**. Cioè questo mese.
+- la **5.10**, la più recente che ho trovato, è uscita di supporto upstream il **1° dicembre 2026**, con la 5.10.276[^kernel_releases][^phoronix_eol].
 
-In altre parole: **nessuna delle ONT che ho analizzato gira oggi su un kernel con un supporto upstream che vada oltre il 2026**. Le XGS-PON, cioè la tecnologia "nuova", vengono distribuite dagli operatori nel 2026 con kernel che sono già fuori supporto o lo saranno tra poche settimane.
+In altre parole: **nessuna delle ONT che ho analizzato gira oggi su un kernel ancora supportato upstream**. Le XGS-PON, cioè la tecnologia "nuova", vengono distribuite dagli operatori nel 2026 con kernel che sono già fuori supporto.
 
 Esistono società e progetti che di mestiere portano le correzioni di sicurezza sui kernel fuori supporto: il progetto CIP della Linux Foundation, per esempio, mantiene per l'industria kernel con un supporto di dieci anni, e il suo 4.4 riceve ancora correzioni: l'ultimo rilascio è del 17 novembre 2026[^cip], e le distribuzioni enterprise fanno lo stesso da sempre. **Nessun produttore di ONT, però, ha mai preso in considerazione questa strada.**
 
 ### Quante CVE, in concreto
 
-Dal 2024 il kernel Linux è una CNA, cioè assegna da solo i CVE ai propri bug, e pubblica per ognuno la versione in cui il difetto è stato introdotto e quelle in cui è stato corretto[^kernel_cve]. Incrociando questi dati, scaricati dal repository ufficiale[^kernel_vulns] il 19 novembre 2026, con le versioni trovate nei firmware, si ottiene il numero di CVE che **affliggono quella versione e non sono mai state corrette su quel ramo**:
+Dal 2024 il kernel Linux è una CNA, cioè assegna da solo i CVE ai propri bug, e pubblica per ognuno la versione in cui il difetto è stato introdotto e quelle in cui è stato corretto[^kernel_cve]. Incrociando questi dati, scaricati dal repository ufficiale[^kernel_vulns] il 2 dicembre 2026, con le versioni trovate nei firmware, si ottiene il numero di CVE che **affliggono quella versione e non sono mai state corrette su quel ramo**:
 
-[![Infografica: CVE del kernel ancora aperte sull'ultima versione di ogni ramo. 2.6.30.9 (Luna SDK 1.9): 1.430; 3.10.108 (FALC ON): 2.897; 3.18.140 (Luna SDK 3.3): 3.544; 4.4.302 (Saturn SDK, XGS-PON): 4.041; 4.14.333 (XGS-PON): 4.587; 5.10.274 (XGS-PON, supportato fino a dicembre 2026): 2.187; 6.18.64 (Peter Pon): 112](/post/2026-12-10-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-cve-rami.svg)](/post/2026-12-10-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-cve-rami.png)
+[![Infografica: CVE del kernel ancora aperte sull'ultima versione di ogni ramo, dati al 2 dicembre 2026. 2.6.30.9 (Luna SDK 1.9): 1.556; 3.10.108 (FALC ON): 3.110; 3.18.140 (Luna SDK 3.3): 3.803; 4.4.302 (Saturn SDK, XGS-PON): 4.342; 4.14.336 (XGS-PON): 4.979; 5.10.276 (XGS-PON, fuori supporto dal 1° dicembre 2026): 2.195; 6.18.66 (Peter Pon e odi-oss, ramo mantenuto): 126](/post/2026-12-10-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-cve-rami.svg)](/post/2026-12-10-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-cve-rami.png)
 
-I numeri sono calcolati sull'ultima versione di ogni ramo, cioè nel caso migliore: le versioni realmente presenti nei firmware stanno peggio. La Comtrend, per esempio, gira su un 5.10.70, che di CVE aperte ne ha 8.577.
+I numeri sono calcolati sull'ultima versione di ogni ramo, cioè nel caso migliore: le versioni realmente presenti nei firmware stanno peggio. La Comtrend, per esempio, gira su un 5.10.70, che di CVE aperte ne ha 9.185.
 
 Due avvertenze. Il conteggio include anche codice che in una ONT non è nemmeno compilato, e non include le CVE precedenti al 2024 né tutto quello che sta fuori dal kernel. E i kernel più vecchi sembrano messi meglio solo perché hanno meno codice.
 
-Il dato che conta davvero è un altro: **sui rami 3.10, 3.18, 4.4 e 4.14 aggiornare non serve più a niente**, perché nessuno corregge più nulla. Sul 5.10 e sul 6.18, invece, le correzioni continuano ad arrivare.
+Il dato che conta davvero è un altro: **sui rami 3.10, 3.18, 4.4 e 4.14 aggiornare non serve più a niente**, perché nessuno corregge più nulla, e dal 1° dicembre vale anche per il 5.10. Sul 6.18, invece, le correzioni continuano ad arrivare. E la lista cresce ogni giorno: tra il 19 novembre e il 2 dicembre, in meno di due settimane, le CVE aperte del 3.10 sono passate da 2.897 a 3.110.
 
 ![Meme di Toy Story: Woody, preoccupato, guarda l'orizzonte mentre Buzz Lightyear lo indica; in alto la scritta «CVE», in basso «CVE everywhere»](cve-everywhere.avif)
 
@@ -352,7 +352,7 @@ Milioni di stick FALC ON e Realtek sono ancora in servizio, e lo resteranno per 
 
 - ❌ **Un kernel vecchio è per forza vulnerabile** → **Non necessariamente**. Contano i backport, la configurazione, i driver e lo userspace. Ma nelle ONT non c'è nessuna evidenza di backport, e lo userspace (credenziali fisse, segreti derivati dal MAC, cifrari obsoleti) dice il resto.
 
-- ❌ **Le ONT XGS-PON sono più moderne, quindi più sicure** → **Falso**. Sono più veloci. I kernel che ho trovato vanno dal 4.4 al 5.10, tutti fuori supporto upstream o in scadenza a dicembre 2026.
+- ❌ **Le ONT XGS-PON sono più moderne, quindi più sicure** → **Falso**. Sono più veloci. I kernel che ho trovato vanno dal 4.4 al 5.10, tutti fuori supporto upstream: l'ultimo, il 5.10, dal 1° dicembre 2026.
 
 - ❌ **Basta installare un firmware modificato per risolvere** → **Falso**. La maggior parte dei firmware modificati cambia identità, interfaccia o configurazione, ma lascia lo stesso kernel e lo stesso SDK.
 
@@ -393,6 +393,7 @@ Milioni di stick FALC ON e Realtek sono ancora in servizio, e lo resteranno per 
 [^hg_pm7300]: [Hack GPON – Zyxel PM7300-T0](https://hack-gpon.org/xgs/ont-zyxel-pm7300-t0/)
 [^nist_vuln]: [NIST CSRC – Glossary: vulnerability](https://csrc.nist.gov/glossary/term/vulnerability)
 [^kernel_releases]: [kernel.org – Releases](https://www.kernel.org/category/releases.html)
+[^phoronix_eol]: [Phoronix – Linux 5.10 and 5.15 LTS reach end of life](https://www.phoronix.com/news/Linux-5.10-5.15-LTS-EOL)
 [^nov2026]: [Wikipedia – November 2026 technology outages](https://en.wikipedia.org/wiki/November_2026_technology_outages)
 [^ms2026]: [Wikipedia – 2026 Microsoft outage](https://en.wikipedia.org/wiki/2026_Microsoft_outage)
 [^faa2026]: [Wikipedia – 2026 FAA nationwide ground stop](https://en.wikipedia.org/wiki/2026_FAA_nationwide_ground_stop)

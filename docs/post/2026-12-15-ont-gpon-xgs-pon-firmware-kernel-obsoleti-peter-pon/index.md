@@ -61,7 +61,7 @@ Le schede tecniche dei produttori, quando dicono qualcosa sul software, parlano 
 | GPON Lantiq | FALC ON (PEB98035) | Lantiq/Intel FALC ON | **Linux 3.10**, pesantemente patchato |
 | GPON Realtek | RTL9601B/C/CI/D | Luna SDK 1.9 | **Linux 2.6** |
 | GPON Realtek | RTL9601CI/D | Luna SDK 3.3 | **Linux 3.18**, il massimo possibile con l'SDK |
-| XGS-PON | CA8271x, RTL9615C | Saturn SDK, SDK Realtek | **Linux 4.4, 4.14, 5.10** |
+| XGS-PON | CA8271x, RTL9615C, PRX120/126 | Saturn SDK, SDK Realtek, SDK MaxLinear | **Linux 4.4, 4.9, 4.14, 5.10** |
 
 Qualche esempio:
 
@@ -74,32 +74,34 @@ Il Saturn SDK nasce in Cortina Access, la società che sviluppa la famiglia CA82
 
 ### Il censimento di Hack GPON
 
-Per avere il quadro completo ho analizzato tutto il repository di Hack GPON, che documenta oltre cento ONT, ed estratto le versioni del kernel dalle tabelle hardware e dai log di avvio di ogni pagina (dati al 16 novembre 2026).
+Per avere il quadro completo ho analizzato tutto il repository di Hack GPON, che documenta oltre cento ONT, ed estratto le versioni del kernel dalle tabelle hardware e dai log di avvio di ogni pagina (dati al 15 dicembre 2026).
 
-Il risultato, per prima cosa, è che **la maggior parte delle pagine non dice che kernel c'è dentro**: delle 82 schede di ONT GPON, solo 19 riportano una versione esplicita. Per altre 15 la versione si ricava con buona sicurezza:
+Il risultato, per prima cosa, è che **la maggior parte delle pagine non dice che kernel c'è dentro**: delle 79 schede di ONT GPON, solo 24 riportano una versione esplicita. Per altre 14 la versione si ricava con buona sicurezza:
 
 - le 9 schede Realtek che indicano «Luna SDK 1.9» senza versione del kernel: tutte le ONT con Luna SDK 1.9 di cui conosciamo il kernel, compresa la Nokia G-010G-R con il suo log di avvio, girano su **Linux 2.6.30.9**;
-- le 6 schede Lantiq FALC ON che indicano solo «OpenWRT»: tutti i firmware FALC ON con una versione nota sono su **Linux 3.10**.
+- le 5 schede Lantiq FALC ON che indicano solo «OpenWRT»: tutti i firmware FALC ON con una versione nota sono su **Linux 3.10**.
 
-Su queste 34 ONT GPON il quadro è questo:
+Su queste 38 ONT GPON il quadro è questo:
 
 ```mermaid
 pie showData
-    title ONT GPON su Hack GPON: versione del kernel (34 schede)
-    "Linux 2.6 (2009-2011)" : 15
+    title ONT GPON su Hack GPON: versione del kernel (38 schede)
+    "Linux 2.6 (2009-2010)" : 17
+    "Linux 3.4 (2012)" : 1
     "Linux 3.10 (2013)" : 10
-    "Linux 3.16 / 3.18 (2014)" : 5
+    "Linux 3.16 / 3.18 (2014)" : 6
     "Linux 4.4 (2016)" : 4
 ```
 
-**Il 44% delle ONT GPON è ancora su Linux 2.6**, quasi tre quarti su un kernel uscito prima del 2014, e nessuna su un kernel più recente del 4.4, fuori supporto upstream dal 2022. Fuori dal conteggio restano due stick che non usano Linux ma eCos, un sistema operativo embedded.
+**Il 45% delle ONT GPON è ancora su Linux 2.6**, quasi tre quarti su un kernel uscito prima del 2014, e nessuna su un kernel più recente del 4.4, fuori supporto upstream dal 2022. Fuori dal conteggio restano due stick che non usano Linux ma eCos, un sistema operativo embedded.
 
-Sulle XGS-PON le pagine sono ancora più avare: delle 24 schede, solo 8 riportano il kernel.
+Sulle XGS-PON le pagine sono ancora più avare: delle 25 schede, solo 10 riportano il kernel.
 
 ```mermaid
 pie showData
-    title ONT XGS-PON su Hack GPON: versione del kernel (8 schede)
+    title ONT XGS-PON su Hack GPON: versione del kernel (10 schede)
     "Linux 4.4 (2016)" : 5
+    "Linux 4.9 (2016)" : 2
     "Linux 4.14 (2017)" : 2
     "Linux 5.10 (2020)" : 1
 ```
@@ -117,7 +119,7 @@ C'è un dato che i grafici non mostrano: **quando sono stati compilati quei firm
 
 Non sono quindi dispositivi dimenticati. **I produttori rilasciano ancora firmware nuovi**, con correzioni e funzioni nuove, ma ricompilano sempre lo stesso kernel del 2009 o del 2013.
 
-Lo stesso vale per le ONT che gli operatori hanno messo nelle case degli italiani. Ho estratto i rootfs di due varianti della **Vantiva AFM0003**, uno stick GPON Realtek: una delle ONT che TIM distribuiva ai clienti e la versione di Iliad. Il firmware di TIM è del **1° febbraio 2022**, quello di Iliad del **18 gennaio 2023**. Dentro entrambi ci sono lo stesso kernel 2.6.30.9, una BusyBox del dicembre 2008, una uClibc del 2010 e un server telnet avviato come root.
+Lo stesso vale per le ONT che gli operatori hanno messo nelle case degli italiani. Lo mostrano i rootfs di due varianti della **Vantiva AFM0003**, uno stick GPON Realtek: una delle ONT che TIM distribuiva ai clienti e la versione di Iliad. Il firmware di TIM è del **1° febbraio 2022**, quello di Iliad del **18 gennaio 2023**. Dentro entrambi ci sono lo stesso kernel 2.6.30.9, una BusyBox del dicembre 2008, una uClibc del 2010 e un server telnet avviato come root.
 
 [![Infografica: la Vantiva AFM0003 nelle varianti di TIM (firmware V1_7_8_220201 del 1° febbraio 2022) e di Iliad (V1.7.6_230105 del 18 gennaio 2023) ha in entrambi i casi kernel 2.6.30.9, BusyBox 1.12.4, uClibc 0.9.30.3 e telnetd avviato come root da inetd](/post/2026-12-15-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-tim-iliad-afm0003.svg)](/post/2026-12-15-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-tim-iliad-afm0003.png)
 
@@ -135,10 +137,12 @@ gantt
     todayMarker off
     section GPON
     Linux 2.6 (serie)  :2003-12, 2011-08
+    Linux 3.4 LTS      :2012-05, 2016-10
     Linux 3.10 LTS     :2013-06, 2017-11
     Linux 3.18 LTS     :2014-12, 2019-05
     section XGS-PON
     Linux 4.4 LTS      :2016-01, 2022-02
+    Linux 4.9 LTS      :2016-12, 2023-01
     Linux 4.14 LTS     :2017-11, 2024-01
     Linux 5.10 LTS     :2020-12, 2026-12
 ```
@@ -146,8 +150,9 @@ gantt
 Tradotto:
 
 - la serie **2.6** si è chiusa nel 2011, con la 2.6.39. Dopo è arrivata la 3.0;
+- la **3.4**, trovata su uno stick Broadcom, ha chiuso a **ottobre 2016**;
 - la **3.10** è stata un kernel LTS, e il suo supporto upstream è finito nel **novembre 2017**;
-- la **4.4** ha chiuso nel **2022**, la **4.14** a **gennaio 2024**;
+- la **4.4** ha chiuso nel **2022**, la **4.9** a **gennaio 2023**, la **4.14** a **gennaio 2024**;
 - la **5.10**, la più recente che ho trovato, è uscita di supporto upstream il **1° dicembre 2026**, con la 5.10.276[^kernel_releases][^phoronix_eol].
 
 In altre parole: **nessuna delle ONT che ho analizzato gira oggi su un kernel ancora supportato upstream**. Le XGS-PON, cioè la tecnologia "nuova", vengono distribuite dagli operatori nel 2026 con kernel che sono già fuori supporto.
@@ -158,13 +163,13 @@ Esistono società e progetti che di mestiere portano le correzioni di sicurezza 
 
 Dal 2024 il kernel Linux è una CNA, cioè assegna da solo i CVE ai propri bug, e pubblica per ognuno la versione in cui il difetto è stato introdotto e quelle in cui è stato corretto[^kernel_cve]. Incrociando questi dati, scaricati dal repository ufficiale[^kernel_vulns] il 15 dicembre 2026, con le versioni trovate nei firmware, si ottiene il numero di CVE che **affliggono quella versione e non sono mai state corrette su quel ramo**:
 
-[![Infografica: CVE del kernel ancora aperte sull'ultima versione di ogni ramo, dati al 15 dicembre 2026. 2.6.30.9 (Luna SDK 1.9): 1.623; 3.10.108 (FALC ON): 3.253; 3.18.140 (Luna SDK 3.3): 3.988; 4.4.302 (Saturn SDK, XGS-PON): 4.567; 4.14.336 (XGS-PON): 5.288; 5.10.276 (XGS-PON, fuori supporto dal 1° dicembre 2026): 2.475; 6.18.68 (Peter Pon e odi-oss, ramo mantenuto): 117](/post/2026-12-15-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-cve-rami.svg)](/post/2026-12-15-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-cve-rami.png)
+[![Infografica: CVE del kernel ancora aperte sull'ultima versione di ogni ramo, dati al 15 dicembre 2026. 2.6.30.9 (Luna SDK 1.9): 1.623; 3.4.113 (Broadcom): 2.620; 3.10.108 (FALC ON): 3.253; 3.18.140 (Luna SDK 3.3): 3.988; 4.4.302 (Saturn SDK, XGS-PON): 4.567; 4.9.337 (MaxLinear PRX, XGS-PON): 4.885; 4.14.336 (XGS-PON): 5.288; 5.10.276 (XGS-PON, fuori supporto dal 1° dicembre 2026): 2.475; 6.18.68 (Peter Pon e odi-oss, ramo mantenuto): 117](/post/2026-12-15-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-cve-rami.svg)](/post/2026-12-15-ont-gpon-xgs-pon-firmware-kernel-obsoleti-peter-pon/ont-cve-rami.png)
 
 I numeri sono calcolati sull'ultima versione di ogni ramo, cioè nel caso migliore: le versioni realmente presenti nei firmware stanno peggio. La Comtrend, per esempio, gira su un 5.10.70, che di CVE aperte ne ha 9.651.
 
 Due avvertenze. Il conteggio include anche codice che in una ONT non è nemmeno compilato, e non include le CVE precedenti al 2024 né tutto quello che sta fuori dal kernel. E i kernel più vecchi sembrano messi meglio solo perché hanno meno codice.
 
-Il dato che conta davvero è un altro: **sui rami 3.10, 3.18, 4.4 e 4.14 aggiornare non serve più a niente**, perché nessuno corregge più nulla, e dal 1° dicembre vale anche per il 5.10. Sul 6.18, invece, le correzioni continuano ad arrivare. E la lista cresce ogni giorno: tra il 19 novembre e il 15 dicembre, in meno di un mese, le CVE aperte del 3.10 sono passate da 2.897 a 3.253.
+Il dato che conta davvero è un altro: **sui rami 3.4, 3.10, 3.18, 4.4, 4.9 e 4.14 aggiornare non serve più a niente**, perché nessuno corregge più nulla, e dal 1° dicembre vale anche per il 5.10. Sul 6.18, invece, le correzioni continuano ad arrivare. E la lista cresce ogni giorno: tra il 19 novembre e il 15 dicembre, in meno di un mese, le CVE aperte del 3.10 sono passate da 2.897 a 3.253.
 
 ![Meme di Toy Story: Woody, preoccupato, guarda l'orizzonte mentre Buzz Lightyear lo indica; in alto la scritta «CVE», in basso «CVE everywhere»](cve-everywhere.avif)
 

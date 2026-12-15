@@ -34,12 +34,14 @@ INFOGRAPHICS = [
         blocks=[
             # Produced with scripts/kernel-cves/cve_open.py on vulns.git.
             ("Repository vulns.git del kernel · dati al 15 dicembre 2026",
-             '$ python3 cve_open.py published/ 2.6.30.9 3.10.108 3.18.140 \\\n'
-             '      4.4.302 4.14.336 5.10.276 6.18.68\n'
+             '$ python3 cve_open.py published/ 2.6.30.9 3.4.113 3.10.108 3.18.140 \\\n'
+             '      4.4.302 4.9.337 4.14.336 5.10.276 6.18.68\n'
              '2.6.30.9     [[1623]]   {{← Luna SDK 1.9 · ramo chiuso dal 2009}}\n'
+             '3.4.113      [[2620]]   {{← Broadcom · fine supporto 2016}}\n'
              '3.10.108     [[3253]]   {{← FALC ON · fine supporto 2017}}\n'
              '3.18.140     [[3988]]   {{← Luna SDK 3.3 · fine supporto 2019}}\n'
              '4.4.302      [[4567]]   {{← Saturn SDK (XGS-PON) · fine 2022}}\n'
+             '4.9.337      [[4885]]   {{← MaxLinear PRX (XGS-PON) · fine 2023}}\n'
              '4.14.336     [[5288]]   {{← XGS-PON · fine supporto 2024}}\n'
              '5.10.276     [[2475]]   {{← XGS-PON · fine supporto 1/12/2026}}\n'
              '6.18.68       117   {{← Peter Pon e odi-oss · ramo mantenuto}}'),
@@ -51,7 +53,7 @@ INFOGRAPHICS = [
     dict(
         name="ont-tim-iliad-afm0003",
         title="Una ONT di TIM e una di Iliad: firmware fino al 2023, componenti del 2008-2011.",
-        subtitle="Vantiva AFM0003, stick GPON Realtek, nelle varianti distribuite da TIM e da Iliad. Rootfs letti senza eseguire nulla; in entrambi due script sono modificati dalla community, il resto è originale.",
+        subtitle="Vantiva AFM0003, stick GPON Realtek, nelle varianti distribuite da TIM e da Iliad. Rootfs letti senza eseguire nulla; i componenti mostrati sono quelli del firmware originale.",
         blocks=[
             ("Modello e versione del firmware",
              '$ grep -ao "AFM0003[A-Z]*" */bin/configd\n'

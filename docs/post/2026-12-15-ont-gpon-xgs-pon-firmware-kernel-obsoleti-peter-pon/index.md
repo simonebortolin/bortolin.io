@@ -245,7 +245,7 @@ Il confronto con il firmware di serie è quello che rende il progetto interessan
 | Linux | 3.10.49 | 6.18.55 |
 | Libreria C | uClibc 0.9.33, non più mantenuta, con vulnerabilità note[^cve_2022_30295] | musl, mantenuta |
 | SSH | Diffie-Hellman group 1, chiavi `ssh-dss` | algoritmi moderni |
-| Driver GPON | scritti per Linux 3.10 | aggiornati per Linux 6.18 |
+| Driver GPON | di serie, scritti per Linux 3.10 | parte OMCI riscritta; motore di pacchetti di serie, aggiornato per Linux 6.18 |
 | Demone OMCI | quello di serie | sviluppato dal progetto |
 | CPU usate da Linux | 1 | 2 |
 | Cache istruzioni per Linux | 8 KiB | 32 KiB |
@@ -271,7 +271,7 @@ Quello che però mi interessa di più non sono le prestazioni. È il **metodo**.
 
 Un'analisi critica deve guardare anche l'altro lato.
 
-- **I driver GPON restano quelli originali**, aggiornati per girare su Linux 6.18, non riscritti. Sono stati pensati per una sola CPU, e infatti girano solo sulla CPU0, con controlli in fase di build e a runtime per impedire che qualcuno li sposti[^peterpon_c5]. Il debito tecnico dell'SDK è contenuto, non eliminato.
+- **Metà dei driver GPON resta quella originale**: il progetto ha riscritto la parte OMCI, ma il driver del motore di pacchetti è quello di serie, aggiornato per girare su Linux 6.18. Il codice originale è stato pensato per una sola CPU, e infatti gira solo sulla CPU0, con controlli in fase di build e a runtime per impedire che qualcuno li sposti[^peterpon_c5]. Il debito tecnico dell'SDK è contenuto, non eliminato.
 - **Un kernel moderno costa di più**: il progetto stesso misura chiamate di sistema, `fork` ed `exec` da 1,7 a 2 volte più lente rispetto al 3.10[^peterpon_c7]. Su un SoC con 64 MB di RAM non è un dettaglio.
 - **Il codice è scritto con l'IA**: nei crediti il progetto ringrazia Anthropic per Claude, «the AI that built this firmware together with us»[^peterpon]. Chi ha letto il mio [articolo sul CRA](/post/2026-10-11-cyber-resilience-act-responsabilita-software-open-source/) sa che non mi fido del codice che nessuno ha davvero letto prima del commit. Ma qui il punto è un altro: un firmware generato con l'IA **e** coperto da centinaia di test, specifiche e sessioni reali riprodotte offre molte più garanzie di un firmware scritto a mano nel 2014 e mai più guardato. Non conta chi ha scritto il codice: conta cosa si può verificare.
 - **La frammentazione**: intorno a questi stick sono nati molti fork e progetti paralleli, spesso con lo stesso obiettivo. Ne esiste anche almeno uno indipendente che offre un feed OpenWrt con driver GPL per il MA5671A[^ma5671a_openwrt]. Sul fronte Realtek la situazione è stata a lungo la stessa: la community ha prodotto firmware modificati e strumenti per gli stick RTL960x[^rtl960x], ognuno sul proprio modello e sempre sopra il Luna SDK originale. odi-oss, di cui parlo tra poco, ne fa finalmente a meno. Venti fork mantenuti da una persona ciascuno non sono un'alternativa sostenibile a un SDK abbandonato: sono venti SDK abbandonati in potenza. La speranza è che progetti come Peter Pon e odi-oss diventino i punti su cui convergere.
@@ -361,7 +361,7 @@ Milioni di stick FALC ON e Realtek sono ancora in servizio, e lo resteranno per 
 
 - ❌ **Basta installare un firmware modificato per risolvere** → **Falso**. La maggior parte dei firmware modificati cambia identità, interfaccia o configurazione, ma lascia lo stesso kernel e lo stesso SDK.
 
-- ❌ **Peter Pon elimina il codice proprietario** → **Falso**. I driver GPON sono quelli originali aggiornati per Linux 6.18. Cambia tutto il resto: kernel, libreria C, OMCI, toolchain, test. odi-oss, sullo stick ODI, i driver invece li ha riscritti da zero.
+- ❌ **Peter Pon elimina il codice proprietario** → **Falso**. Dei driver GPON riscrive la parte OMCI, ma il motore di pacchetti resta quello di serie, aggiornato per Linux 6.18: circa metà riscritta, metà com'era. Cambia tutto il resto: kernel, libreria C, OMCI, toolchain, test. odi-oss, sullo stick ODI, i driver invece li ha riscritti da zero.
 
 - ❌ **Per avere un software moderno bisogna cambiare hardware** → **Falso**. Peter Pon porta Linux 6.18 su un SoC del 2014 con 64 MB di RAM, odi-oss su uno stick Realtek con 32 MB.
 

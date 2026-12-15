@@ -1,6 +1,6 @@
 ---
 title: "Quando la matematica è un'opinione: float, double, decimal e le conversioni che saturano da .NET 9 a .NET 11"
-date: 2026-12-01
+date: 2026-12-20
 math: false
 excerpt: >-
     La matematica non è un'opinione, ma per anni in .NET il risultato di una

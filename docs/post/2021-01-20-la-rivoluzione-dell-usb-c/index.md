@@ -76,7 +76,7 @@ La mia prima esperienza con il Sunix UPD2018 ed i monitor DELL P2421DC è stato 
 
 - Aggiunte spiegazioni su USB ALT DP High Speed e USB ALT DP High Resolution
 
-### 22 Novembre 2026
+### 15 Dicembre 2026
 
 - Corretti il numero di linee e la velocità di USB 3.2 Gen 1×2, Gen 2×1 e Gen 2×2
 - Corretta la data della prima specifica USB Type-C: agosto 2014, non 2004

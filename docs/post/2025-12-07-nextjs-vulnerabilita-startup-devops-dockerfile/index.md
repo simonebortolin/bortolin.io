@@ -516,7 +516,7 @@ E finché il DevOps verrà trattato come "una cosa che fa Docker", continueremo 
 
 ## Changelog
 
-### 24 Novembre 2026
+### 15 Dicembre 2026
 
 - Corretta la descrizione della vulnerabilità secondo NVD: è un'esecuzione di codice remota senza autenticazione (CVSS 10), non un'esposizione di file; CVE-2025-66478 è stata respinta come doppione di CVE-2025-55182
 - Aggiunta un'infografica con i dati di NVD e le versioni correttive

@@ -13,7 +13,7 @@
   "author": "Simone Bortolin",
   "license": "MIT",
   "devDependencies": {
-    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-footnote": "^4.1.0",
     "vitepress": "^1.5.0"
   },
   "dependencies": {

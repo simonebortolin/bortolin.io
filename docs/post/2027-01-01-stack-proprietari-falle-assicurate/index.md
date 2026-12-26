@@ -194,6 +194,12 @@ In questo scenario lo stack proprietario mal mantenuto perde il suo ultimo vanta
 
 ## CRA: cosa cambia per i router
 
+C'è una frase che ho sentito e che riassume il cambiamento meglio di qualsiasi articolo del regolamento:
+
+> Con il CRA non è più come prima: un produttore ha un debito con la comunità per i prossimi 5 anni. Deve garantire che il suo software resti sicuro.
+
+Un debito, non un favore. Fino a oggi un aggiornamento di sicurezza era una cortesia del produttore: Keenetic e FRITZ! la facevano, molti altri no, e nessuno ne rispondeva. Con il CRA chi vende un router si impegna a mantenerlo, e l'impegno non si estingue perché il driver l'ha scritto qualcun altro o perché il modello non è più a listino.
+
 Ne ho parlato [nell'articolo sul Cyber Resilience Act](/post/2026-10-11-cyber-resilience-act-responsabilita-software-open-source/) e in quello sulle ONT. Per i router il quadro è chiaro: sono **prodotti importanti di Classe I**, quindi non basta l'autovalutazione dei prodotti di default. Tre obblighi toccano direttamente i casi di questo articolo:
 
 - **un periodo di supporto dichiarato**, di norma di almeno 5 anni, con aggiornamenti di sicurezza gratuiti. Keenetic oggi promette 4 anni di correzioni critiche; FRITZ! nei fatti fa di più, ma non lo dichiara in questo modo. Per molti router con `mt_wifi` la risposta onesta oggi sarebbe: finché MediaTek manda le patch e finché qualcuno le integra;

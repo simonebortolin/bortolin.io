@@ -104,6 +104,12 @@ Due distinzioni contano:
 - i router **Wi-Fi 7** esaminati usano `hostapd` per gli accessi, quindi non sono esposti ai bug più gravi delle prove di concetto. L'autore descrive però un modo, letto nel binario e non provato, per raggiungere di nuovo parte dei bug di memoria del driver;
 - **OpenWrt** usa il driver open source `mt76` insieme a `hostapd`, e non contiene `mt_wifi`. Resta il firmware chiuso che gira sul chip Wi-Fi, che è lo stesso e in cui il resoconto ha trovato qualche problema.
 
+Sapere quale driver gira sui propri access point, però, non è scontato. La sera del 14 dicembre credativ, un'azienda tedesca di servizi open source, ha **spento del tutto il Wi-Fi del proprio ufficio**, dopo l'avviso del red team di Aachen, e solo dopo è andata a controllare l'hardware[^credativ]. I loro access point usavano un altro chipset con il driver open source di Linux, e la mattina dopo il Wi-Fi è tornato. Ma, scrivono, rifarebbero la stessa cosa: finché non sai con certezza quale chip e quale driver usa un dispositivo, spegnere il Wi-Fi è l'unica misura immediata sensata.
+
+![Lo schermo all'ingresso dell'ufficio credativ il 14 dicembre 2026: «WLAN ist abgeschaltet. Ja, das WLAN hat die IT bewusst abgeschaltet, bitte schaut in eure Mails!», cioè «Il Wi-Fi è spento. Sì, l'IT lo ha spento di proposito, guardate le vostre mail!»](credativ-wlan-abgeschaltet.avif)
+
+*«Il Wi-Fi è spento. Sì, l'IT lo ha spento di proposito, guardate le vostre mail!» Foto: [credativ](https://www.credativ.de/en/blog/credativ-inside/critical-vulnerabilities-in-the-mediatek-wi-fi-driver-why-we-turned-off-our-office-wi-fi/).*
+
 C'è anche un'ironia: il GL-MT6000 usato per i test è uno dei router meglio supportati da OpenWrt, e l'autore lo consiglia proprio per quello.
 
 ## GL.iNet: quando la porta d'ingresso è il cloud
@@ -245,4 +251,5 @@ Per tutti:
 [^rhc]: [Red Hot Cyber – FRITZ! trova 5.000 vulnerabilità con l'AI: il cloud sì, ma non è per tutto](https://www.redhotcyber.com/post/fritz-trova-5-000-vulnerabilita-con-lai-il-cloud-si-ma-non-e-per-tutto/)
 [^keenetic_52]: [Keenetic – KeeneticOS 5.2, note di rilascio per Keenetic Hero (KN-1011)](https://support.keenetic.com/hero/kn-1011/en/9188-latest-development-release.html)
 [^globaleye]: [Global Eye 24 – MediaTek access point driver flaws allow WPA2/WPA3 authentication bypass](https://globaleye24.com/news/mediatek-access-point-driver-flaws-allow-wpa2-wpa3-authentication-bypass-5129)
+[^credativ]: [credativ – Critical vulnerabilities in the MediaTek Wi-Fi driver: Why we turned off our office Wi-Fi](https://www.credativ.de/en/blog/credativ-inside/critical-vulnerabilities-in-the-mediatek-wi-fi-driver-why-we-turned-off-our-office-wi-fi/)
 [^keenetic_lifecycle]: [Keenetic – Product lifecycle support policy](https://support.keenetic.com/hero/kn-1011/en/21960-product-lifecycle-support-policy.html)

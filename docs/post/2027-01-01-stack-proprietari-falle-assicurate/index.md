@@ -194,11 +194,15 @@ In questo scenario lo stack proprietario mal mantenuto perde il suo ultimo vanta
 
 ## CRA: cosa cambia per i router
 
-C'è una frase che ho sentito e che riassume il cambiamento meglio di qualsiasi articolo del regolamento:
+C'è una frase che ho sentito e che vale più di qualsiasi articolo del regolamento:
 
-> Con il CRA non è più come prima: un produttore ha un debito con la comunità per i prossimi 5 anni. Deve garantire che il suo software resti sicuro.
+> **Con il CRA non è più come prima: un produttore ha un debito con la comunità per i prossimi 5 anni. Deve garantire che il suo software resti sicuro.**
 
-Un debito, non un favore. Fino a oggi un aggiornamento di sicurezza era una cortesia del produttore: Keenetic e FRITZ! la facevano, molti altri no, e nessuno ne rispondeva. Con il CRA chi vende un router si impegna a mantenerlo, e l'impegno non si estingue perché il driver l'ha scritto qualcun altro o perché il modello non è più a listino.
+Per vent'anni un aggiornamento di sicurezza è stato una **gentilezza**. Il produttore lo concedeva quando voleva, per i modelli che voleva, finché gli conveniva. Keenetic e FRITZ! lo facevano; tanti altri hanno venduto il router, incassato e chiuso il capitolo. Quando arrivava una falla, la risposta era un silenzio, oppure un «compratene uno nuovo».
+
+Il CRA trasforma quella gentilezza in un **debito**. Si contrae il giorno in cui il prodotto viene messo in vendita, e si paga a rate, una correzione dopo l'altra, per almeno cinque anni. Non si estingue perché il driver l'ha scritto MediaTek, perché l'SDK è vecchio o perché il modello non è più a listino. Chi mette il proprio marchio sulla scatola risponde di tutto quello che c'è dentro.
+
+E i creditori non sono solo i clienti. Sono i vicini di casa nel raggio del Wi-Fi, gli operatori, chiunque si trovi dall'altra parte di una rete costruita su milioni di router che nessuno aggiorna più.
 
 Ne ho parlato [nell'articolo sul Cyber Resilience Act](/post/2026-10-11-cyber-resilience-act-responsabilita-software-open-source/) e in quello sulle ONT. Per i router il quadro è chiaro: sono **prodotti importanti di Classe I**, quindi non basta l'autovalutazione dei prodotti di default. Tre obblighi toccano direttamente i casi di questo articolo:
 

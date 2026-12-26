@@ -1,5 +1,5 @@
 ---
-title: "Stack proprietari, falle assicurate"
+title: "Router Wi-Fi: la patch c'è, ma non arriva"
 date: 2027-01-01
 math: false
 excerpt: >-

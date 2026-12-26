@@ -202,6 +202,10 @@ Per vent'anni un aggiornamento di sicurezza è stato una **gentilezza**. Il prod
 
 Il CRA trasforma quella gentilezza in un **debito**. Si contrae il giorno in cui il prodotto viene messo in vendita, e si paga a rate, una correzione dopo l'altra, per almeno cinque anni. Non si estingue perché il driver l'ha scritto MediaTek, perché l'SDK è vecchio o perché il modello non è più a listino. Chi mette il proprio marchio sulla scatola risponde di tutto quello che c'è dentro.
 
+Non è un debito impossibile da pagare. Qualcuno lo ha già fatto, vent'anni fa, senza che nessuno lo obbligasse. Nel 2004 Microsoft **tolse buona parte degli sviluppatori da Longhorn**, il sistema che sarebbe diventato Windows Vista, e li mise a lavorare su **Windows XP Service Pack 2**: non il solito pacchetto di correzioni, ma una revisione della sicurezza di un sistema già venduto, su rete, memoria, posta e navigazione. «In base a quello che è successo nell'ultimo anno sul fronte della sicurezza», spiegò Microsoft, «abbiamo spostato risorse dallo sviluppo di Longhorn per consegnare il Service Pack 2»[^infoworld_sp2]. La beta di Longhorn slittò dalla metà del 2004 all'inizio del 2005, e da lì Vista accumulò ritardo su ritardo. Nel 2006 il responsabile di Windows Client lo rivendicava così: «abbiamo deciso che era più importante migliorare la sicurezza dei prodotti che i clienti avevano già, piuttosto che accelerare l'arrivo di Vista»[^rcp_vista].
+
+Il prodotto nuovo può aspettare, quello già venduto no. È esattamente il principio che il CRA mette per iscritto. Ed è esattamente quello che non succede quando una correzione di `mt_wifi` resta per anni nei sorgenti di MediaTek senza mai arrivare sui router che la gente ha in casa.
+
 E i creditori non sono solo i clienti. Sono i vicini di casa nel raggio del Wi-Fi, gli operatori, chiunque si trovi dall'altra parte di una rete costruita su milioni di router che nessuno aggiorna più.
 
 Ne ho parlato [nell'articolo sul Cyber Resilience Act](/post/2026-10-11-cyber-resilience-act-responsabilita-software-open-source/) e in quello sulle ONT. Per i router il quadro è chiaro: sono **prodotti importanti di Classe I**, quindi non basta l'autovalutazione dei prodotti di default. Tre obblighi toccano direttamente i casi di questo articolo:
@@ -262,4 +266,6 @@ Per tutti:
 [^keenetic_52]: [Keenetic – KeeneticOS 5.2, note di rilascio per Keenetic Hero (KN-1011)](https://support.keenetic.com/hero/kn-1011/en/9188-latest-development-release.html)
 [^globaleye]: [Global Eye 24 – MediaTek access point driver flaws allow WPA2/WPA3 authentication bypass](https://globaleye24.com/news/mediatek-access-point-driver-flaws-allow-wpa2-wpa3-authentication-bypass-5129)
 [^credativ]: [credativ – Critical vulnerabilities in the MediaTek Wi-Fi driver: Why we turned off our office Wi-Fi](https://www.credativ.de/en/blog/credativ-inside/critical-vulnerabilities-in-the-mediatek-wi-fi-driver-why-we-turned-off-our-office-wi-fi/)
+[^infoworld_sp2]: [InfoWorld – Microsoft concentrating first on a security-focused Service Pack 2 for Windows XP (2004)](https://www.infoworld.com/article/2207223/longhorn-beta-likely-to-slip-into-2005-2.html)
+[^rcp_vista]: [RCPmag – Security Woes Hamper Microsoft Release (2006)](https://rcpmag.com/Articles/2006/03/24/Security-Woes-Hamper-Microsoft-Release.aspx)
 [^keenetic_lifecycle]: [Keenetic – Product lifecycle support policy](https://support.keenetic.com/hero/kn-1011/en/21960-product-lifecycle-support-policy.html)

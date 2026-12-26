@@ -29,7 +29,7 @@ sys.path.insert(0, HERE)
 import cards  # noqa: E402
 import svglib  # noqa: E402
 
-PAGE_MODULES = ["ont", "php2shell", "nextjs", "usb_c"]
+PAGE_MODULES = ["ont", "php2shell", "nextjs", "usb_c", "router_wifi"]
 
 
 def collect_infographics():

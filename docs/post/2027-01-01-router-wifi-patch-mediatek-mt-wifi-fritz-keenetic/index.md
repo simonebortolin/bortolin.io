@@ -19,7 +19,7 @@ excerpt: >-
 >
 > ☁️ **GL.iNet**: una falla nel cloud di gestione remota ha permesso di installare malware sui router collegati. La porta d'ingresso non era il firmware, era il servizio del produttore.
 >
-> 🤖 **FRITZ!** scansiona il suo FRITZ!OS con l'IA e trova **oltre 5.000 segnalazioni**. Possiede tutto il suo stack e aggiorna in automatico, ma su cosa ha corretto dice pochissimo.
+> 🤖 **FRITZ!** scansiona il suo FRITZ!OS con l'IA e trova **oltre 5.000 segnalazioni**. Scrive tutto il suo stack in casa, eppure le falle ci sono lo stesso, e su cosa corregge dice pochissimo.
 >
 > 🔄 **Keenetic** usa lo stesso driver MediaTek, ma **ha corretto la CVE-2026-79062 un mese prima del bollettino pubblico** e rilascia aggiornamenti circa ogni settimana.
 >
@@ -29,7 +29,7 @@ Due settimane fa ho scritto che [le ONT GPON e XGS-PON girano su kernel di dieci
 
 Proprio in quei giorni è uscito SAEnguine, che mostra lo stesso meccanismo su un pezzo di software molto più esposto di un demone OMCI: **il driver Wi-Fi di un router**, raggiungibile da chiunque sia nel raggio del segnale. Nello stesso periodo GL.iNet ha dovuto gestire un'intrusione partita dal proprio cloud, e FRITZ! ha annunciato di aver passato il proprio sistema operativo al setaccio con l'IA.
 
-Messi insieme, questi casi dicono una cosa precisa. Non che i router proprietari siano tutti insicuri: Keenetic e FRITZ! dimostrano il contrario. Ma che **uno stack proprietario è sicuro solo quanto l'impegno di chi lo mantiene**, e che quando il codice passa di mano lungo la catena chip → SDK → produttore → firmware, le correzioni si perdono.
+Messi insieme, questi casi dicono una cosa precisa. Non che tutti i router proprietari siano insicuri: Keenetic dimostra il contrario. E nemmeno che basti scriversi lo stack in casa: FRITZ! lo fa, e le falle restano. Ma che **uno stack proprietario è sicuro solo quanto l'impegno di chi lo mantiene**, e che quando il codice passa di mano lungo la catena chip → SDK → produttore → firmware, le correzioni si perdono.
 
 ## SAEnguine: entrare in una rete WPA3 senza password
 
@@ -80,6 +80,8 @@ L'autore lo riassume così:
 
 È esattamente la catena delle ONT. Il produttore del chip scrive un SDK, lo consegna ai produttori dei dispositivi, ognuno lo modifica per conto suo e lo congela in un firmware. Quando MediaTek corregge un bug, la correzione deve fare tutto il percorso a ritroso: nuovo SDK, integrazione, test, firmware, rilascio, installazione. Basta che un anello si fermi, e il router resta vulnerabile per sempre.
 
+[![Infografica: secondo NVD la CVE-2025-20674 è pubblicata dal 2 giugno 2025, CVSS 9,8, sfruttabile da remoto; il resoconto SAEnguine scrive che i sorgenti MediaTek 7.6.7.3 contengono la correzione, ma nessuno dei firmware 7.6.x esaminati, di nessun produttore, la contiene](/post/2027-01-01-router-wifi-patch-mediatek-mt-wifi-fritz-keenetic/wifi-patch-non-arriva.svg)](/post/2027-01-01-router-wifi-patch-mediatek-mt-wifi-fritz-keenetic/wifi-patch-non-arriva.png)
+
 ### Il bollettino di dicembre
 
 MediaTek pubblica un bollettino di sicurezza mensile[^mtk_bulletin]. Quello di dicembre 2026, uscito il 7 dicembre e aggiornato il 18, contiene **32 vulnerabilità nel componente `wlan`**. Due spiccano:
@@ -124,17 +126,19 @@ Qualcuno ha sfruttato il primo per arrivare al secondo e installare malware. GL.
 
 L'avviso è dettagliato, e va riconosciuto. Ma la lezione è un'altra: **ogni funzione cloud è un pezzo di stack in più**, che l'utente non vede e non controlla. Un router può avere il firmware più aggiornato del mondo, ma se il servizio del produttore può mandargli comandi, la sua sicurezza è quella del servizio. E un comando che arriva come root anche con la funzione spenta dice molto su quanto quella parte di codice fosse stata guardata.
 
-## FRITZ!: lo stack è suo, la trasparenza meno
+## FRITZ!: lo stack è suo, le falle pure
 
-FRITZ!, l'ex AVM, è l'esempio opposto: un produttore che scrive in casa il proprio sistema operativo, FRITZ!OS, lo usa su tutta la gamma e lo aggiorna in automatico. È anche un buon esempio dei limiti di questo modello.
+FRITZ!, l'ex AVM, sembra l'esempio opposto: un produttore che scrive in casa il proprio sistema operativo, FRITZ!OS, lo usa su tutta la gamma e lo aggiorna in automatico. Niente SDK di terzi da aspettare, niente catena che si spezza. Eppure è la prova che possedere lo stack non basta.
 
 ### Agosto 2023: il 7590
 
 A fine agosto 2023, sul forum di FibraClick[^fibraclick] sono comparse segnalazioni di FRITZ!Box 7590, nella versione internazionale, a cui qualcuno aveva cancellato le credenziali della connessione e cambiato la password dell'interfaccia. Il sospetto, mai confermato pubblicamente, era che i dispositivi colpiti avessero l'interfaccia web raggiungibile da Internet sulla porta 443. AVM ha parlato di «un certo numero di casi», ha detto che non era stato possibile rubare dati né accedere alla rete di casa e che non c'erano indicazioni di attacchi mirati[^smartworld].
 
-All'inizio di settembre è arrivato FRITZ!OS **7.57**, e la 7.31 per i modelli più vecchi, descritto come «aggiornamento necessario di stabilità e sicurezza», con i dettagli rimandati «a un secondo momento»[^indomus][^borncity]. Il 5 settembre il CERT federale tedesco ha pubblicato l'avviso WID-SEC-2023-2262: una vulnerabilità di gravità alta, CVSS 7,3, sfruttabile da remoto, in tutte le versioni precedenti alla 7.57. Secondo l'analisi di heise[^heise], l'attacco era possibile anche con l'accesso remoto disattivato. Non ho trovato una descrizione tecnica pubblicata da AVM, nemmeno in seguito.
+All'inizio di settembre è arrivato FRITZ!OS **7.57**, e la 7.31 per i modelli più vecchi, descritto come «aggiornamento necessario di stabilità e sicurezza», con i dettagli rimandati «a un secondo momento»[^indomus][^borncity]. Il 5 settembre il CERT federale tedesco ha pubblicato l'avviso WID-SEC-2023-2262: una vulnerabilità di gravità alta, CVSS 7,3, sfruttabile da remoto, in tutte le versioni precedenti alla 7.57. Secondo l'analisi di heise[^heise], l'attacco era possibile anche con l'accesso remoto disattivato. Quei «dettagli» non sono mai arrivati: AVM non ha pubblicato una descrizione tecnica, né allora né dopo.
 
-L'episodio mostra le due facce di FRITZ!. Da una parte l'aggiornamento è arrivato anche alla **FRITZ!Box 7390**, un modello di quasi quindici anni prima: pochissimi produttori lo fanno. Dall'altra, gli utenti hanno saputo solo che dovevano aggiornare.
+E qui sta il problema. Chi ha seguito il caso da vicino sostiene che la 7.57 **non abbia corretto la falla**, ma solo evitato che una configurazione cancellata da remoto lasciasse il router bloccato e senza connessione: il sintomo, non la causa. Non posso confermarlo né smentirlo, ed è proprio questo il punto: senza una descrizione di cosa è stato corretto, l'avviso del CERT-Bund dice solo che le versioni precedenti alla 7.57 sono vulnerabili, non che la 7.57 non lo sia. A tre anni di distanza, l'unica fonte su cosa sia successo davvero resta un thread di un forum italiano.
+
+L'aggiornamento è arrivato anche alla **FRITZ!Box 7390**, un modello di quasi quindici anni prima, e va riconosciuto. Ma un aggiornamento di cui non si sa cosa corregge vale quanto la fiducia che si ha in chi lo pubblica.
 
 ### Dicembre 2026: 5.000 segnalazioni con l'IA
 
@@ -144,7 +148,7 @@ I numeri: **oltre 5.000 «finding»**. FRITZ! precisa che non tutti sono vulnera
 
 Le due affermazioni non si contraddicono del tutto, ma nemmeno combaciano: se servono mesi per verificare, «tutte le correzioni rilevanti» vale per quelle verificate finora. E non si sa quante vulnerabilità reali ci fossero, su quali modelli, con quali CVE.
 
-Il vantaggio che FRITZ! rivendica è reale: **uno stack unico**, scritto e mantenuto in casa, si può scansionare per intero e correggere una volta per tutti i modelli, e gli aggiornamenti automatici portano le correzioni sui dispositivi senza che l'utente debba fare nulla. È l'opposto della catena di MediaTek. Ma il metodo di comunicazione è rimasto quello del 2023: fidatevi, aggiornate.
+FRITZ! presenta tutto questo come un punto di forza: **uno stack unico**, scritto e mantenuto in casa, si scansiona per intero e si corregge una volta per tutti i modelli. In teoria è vero. Ma il dato che resta è un altro: migliaia di segnalazioni in un codice che FRITZ! ha scritto da sé, che nessun MediaTek le ha passato e che nessuno fuori dall'azienda può leggere, e mesi per smaltirle. Lo stack proprietario fatto in casa non è più pulito di quello comprato: è solo meno guardato. E il metodo di comunicazione è rimasto quello del 2023: fidatevi, aggiornate.
 
 ## Keenetic: proprietario, ma mantenuto
 
@@ -153,11 +157,13 @@ Keenetic è il caso più istruttivo, perché sta in mezzo. Molti dei suoi router
 Le note di rilascio di KeeneticOS[^keenetic_52] sono pubbliche, dettagliate e frequenti. Nel canale di sviluppo esce una versione circa ogni settimana, e ognuna elenca le librerie aggiornate e le CVE corrette. Qualche voce degli ultimi mesi, per la Keenetic Hero (KN-1011):
 
 - **27 ottobre**: corretta una vulnerabilità di esecuzione di codice remota **prima dell'autenticazione** nel supporto PPP, tramite pacchetti LCP malformati;
-- **5 novembre**: «aggiornato il driver wireless di MediaTek per correggere più vulnerabilità, tra cui CVE-2026-68603, CVE-2026-68624 e CVE-2026-79062». **Un mese prima** che MediaTek pubblicasse il bollettino;
+- **5 novembre**, KeeneticOS 5.2 Beta 3: «aggiornato il driver wireless di MediaTek per correggere più vulnerabilità, tra cui CVE-2026-68603, CVE-2026-68624 e CVE-2026-79062». **Un mese prima** che MediaTek pubblicasse il bollettino;
 - **18 novembre**: corretto un accesso fuori dai limiti di memoria nel driver wireless che poteva far riavviare il sistema;
 - **8 e 14 dicembre**: una vulnerabilità del kernel che permetteva al traffico IPv6 di aggirare i filtri, nginx, libexpat, permessi sui file.
 
 La data del 5 novembre è il dettaglio che conta. MediaTek dichiara di avvisare i produttori almeno due mesi prima della pubblicazione: Keenetic ha usato quel tempo: ha integrato la correzione e l'ha distribuita prima che la vulnerabilità diventasse pubblica. È esattamente il percorso che, per la CVE-2025-20674, non si è mai completato negli altri firmware.
+
+[![Infografica: le note di rilascio di KeeneticOS 5.2 Beta 3 del 5 novembre 2026 riportano l'aggiornamento del driver wireless di MediaTek con la correzione della CVE-2026-79062; il bollettino di sicurezza di MediaTek che la pubblica è del 7 dicembre 2026](/post/2027-01-01-router-wifi-patch-mediatek-mt-wifi-fritz-keenetic/keenetic-prima-del-bollettino.svg)](/post/2027-01-01-router-wifi-patch-mediatek-mt-wifi-fritz-keenetic/keenetic-prima-del-bollettino.png)
 
 Anche Keenetic ha dei limiti, e vanno detti:
 
@@ -173,7 +179,7 @@ Ma il punto resta: lo stesso driver chiuso, in mano a un produttore che lo segue
 |---|---|---|---|---|
 | **Driver `mt_wifi` nei router di molti produttori** | MediaTek, poi ogni produttore lo modifica | dipende da ogni anello della catena | bassa: le correzioni non sono tracciabili | correzioni scritte e mai arrivate |
 | **GL.iNet** | OpenWrt modificato + driver MediaTek + cloud proprio | GL.iNet | buona dopo l'incidente | il servizio cloud |
-| **FRITZ!** | FRITZ! stessa, per intero | FRITZ!, in automatico | bassa: «aggiornate, i dettagli dopo» | nessuno sa cosa è stato corretto |
+| **FRITZ!** | FRITZ! stessa, per intero | FRITZ!, in automatico | bassa: «aggiornate, i dettagli dopo» | falle nel codice fatto in casa, e nessuno sa cosa è stato corretto |
 | **Keenetic** | Keenetic + driver MediaTek | Keenetic, circa ogni settimana | alta: note con le CVE | il driver resta quello di MediaTek |
 
 Il titolo di questo articolo è volutamente provocatorio, e va precisato. **Il codice proprietario non è insicuro in quanto tale.** È insicuro quando:
@@ -182,7 +188,7 @@ Il titolo di questo articolo è volutamente provocatorio, e va precisato. **Il c
 - passa di mano: ogni copia modificata di un SDK è un ramo che deve ricevere le correzioni separatamente, e prima o poi qualcuno smette di farlo;
 - il produttore del dispositivo non lo possiede: può integrare quello che MediaTek gli manda, ma non correggerlo da solo né sapere cosa manca.
 
-FRITZ! e Keenetic funzionano perché qualcuno si prende la responsabilità dell'intero stack, o almeno dell'integrazione e degli aggiornamenti. È la stessa conclusione dell'articolo sulle ONT, vista dal lato opposto: là Peter Pon e odi-oss risolvevano il problema riscrivendo lo stack, qui Keenetic lo risolve mantenendolo.
+Keenetic funziona perché si prende la responsabilità dell'integrazione e degli aggiornamenti, e lo dimostra pubblicando cosa corregge e quando. FRITZ! dimostra il contrario: scriversi lo stack in casa non serve, se poi le falle restano e nessuno può verificare cosa è stato chiuso. È la stessa conclusione dell'articolo sulle ONT, vista dal lato opposto: là Peter Pon e odi-oss risolvevano il problema riscrivendo lo stack, qui Keenetic lo risolve mantenendolo.
 
 ## L'IA accorcia i tempi, ma solo da una parte
 
@@ -198,7 +204,7 @@ C'è una frase che ho sentito e che vale più di qualsiasi articolo del regolame
 
 > **Con il CRA non è più come prima: un produttore ha un debito con la comunità per i prossimi 5 anni. Deve garantire che il suo software resti sicuro.**
 
-Per vent'anni un aggiornamento di sicurezza è stato una **gentilezza**. Il produttore lo concedeva quando voleva, per i modelli che voleva, finché gli conveniva. Keenetic e FRITZ! lo facevano; tanti altri hanno venduto il router, incassato e chiuso il capitolo. Quando arrivava una falla, la risposta era un silenzio, oppure un «compratene uno nuovo».
+Per vent'anni un aggiornamento di sicurezza è stato una **gentilezza**. Il produttore lo concedeva quando voleva, per i modelli che voleva, finché gli conveniva. Qualcuno, come Keenetic, lo faceva; tanti altri hanno venduto il router, incassato e chiuso il capitolo. Quando arrivava una falla, la risposta era un silenzio, oppure un «compratene uno nuovo».
 
 Il CRA trasforma quella gentilezza in un **debito**. Si contrae il giorno in cui il prodotto viene messo in vendita, e si paga a rate, una correzione dopo l'altra, per almeno cinque anni. Non si estingue perché il driver l'ha scritto MediaTek, perché l'SDK è vecchio o perché il modello non è più a listino. Chi mette il proprio marchio sulla scatola risponde di tutto quello che c'è dentro.
 
@@ -210,7 +216,7 @@ E i creditori non sono solo i clienti. Sono i vicini di casa nel raggio del Wi-F
 
 Ne ho parlato [nell'articolo sul Cyber Resilience Act](/post/2026-10-11-cyber-resilience-act-responsabilita-software-open-source/) e in quello sulle ONT. Per i router il quadro è chiaro: sono **prodotti importanti di Classe I**, quindi non basta l'autovalutazione dei prodotti di default. Tre obblighi toccano direttamente i casi di questo articolo:
 
-- **un periodo di supporto dichiarato**, di norma di almeno 5 anni, con aggiornamenti di sicurezza gratuiti. Keenetic oggi promette 4 anni di correzioni critiche; FRITZ! nei fatti fa di più, ma non lo dichiara in questo modo. Per molti router con `mt_wifi` la risposta onesta oggi sarebbe: finché MediaTek manda le patch e finché qualcuno le integra;
+- **un periodo di supporto dichiarato**, di norma di almeno 5 anni, con aggiornamenti di sicurezza gratuiti. Keenetic oggi promette 4 anni di correzioni critiche, uno in meno. Per molti router con `mt_wifi` la risposta onesta oggi sarebbe: finché MediaTek manda le patch e finché qualcuno le integra;
 - **la gestione delle vulnerabilità** per tutta la durata del supporto, inclusi i componenti di terze parti. Un produttore che distribuisce un driver chiuso ne risponde come se l'avesse scritto lui. «Aspettiamo MediaTek» non è una politica;
 - **la segnalazione entro 24 ore delle vulnerabilità attivamente sfruttate**, in vigore dall'11 settembre 2026. L'incidente GoodCloud, un attacco reale con malware installato su dispositivi venduti in Europa, è il tipo di evento per cui questa regola è stata scritta.
 
